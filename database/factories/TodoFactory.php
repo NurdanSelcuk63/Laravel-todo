@@ -6,6 +6,8 @@ use App\Models\Category;
 use App\Models\Todo;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Enums\ToDoStatusEnum;
+use App\Enums\ToDoPriotyEnum;
 
 class TodoFactory extends Factory
 {
@@ -27,8 +29,8 @@ class TodoFactory extends Factory
             'category_id' => Category::factory(), 
             
             // Diğer zorunlu alanlar:
-            'status' => $this->faker->randomElement(['pending', 'in_progress', 'completed']),
-            'priority' => $this->faker->randomElement(['low', 'medium', 'high']),
+            'status' => $this->faker->randomElement(ToDoStatusEnum::cases()),
+            'priority' => $this->faker->randomElement(ToDoPriotyEnum::cases()),
             'due_date' => $this->faker->dateTimeBetween('now', '+1 year'),
             'completed_at' => $this->faker->optional()->dateTime(),
             'is_starred' => $this->faker->boolean(),
