@@ -9,6 +9,9 @@
 <body>
   <div class="container mt-5">
   <h1>Categories List</h1>
+  <a href="{{ route('categories.create') }}" class="btn btn-primary">Create</a>
+  
+
  <table class="table table-striped">
   <thead>
     <tr>

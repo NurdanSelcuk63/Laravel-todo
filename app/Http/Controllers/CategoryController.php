@@ -21,7 +21,7 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        //
+        return view('categories.create');    
     }
 
     /**
@@ -29,7 +29,13 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+      $validatedData = $request->validate([
+    'name' => 'required|string|max:255',
+    'color' => 'required|regex:/^.{1,7}$/', // max 7 karakter
+    'description' => 'nullable|string', ]);
+
+        Category::create($validatedData);
+        return redirect () ->back()->with('success', 'Category created successfully.') ;
     }
 
     /**
@@ -45,7 +51,8 @@ class CategoryController extends Controller
      */
     public function edit(Category $category)
     {
-        //
+       
+        return view('categories.edit', compact('category'));
     }
 
     /**

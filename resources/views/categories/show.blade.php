@@ -16,7 +16,8 @@
     <h5 class="card-title">{{ $category->name }}</h5>
     <h6 class="card-subtitle mb-2 text-body-secondary">{{$category ->color}}</h6>
     <p class="card-text">{{$category ->description}}</p>
-    <button type="submit" class="btn btn-success">Edit</button>
+    <a href="/categories/{{ $category->id }}/edit" class="btn btn-success">Edit</a>
+
     <form action ={{route('categories.destroy', $category->id) }} method="POST">
         @csrf
         @method('DELETE')    
@@ -24,6 +25,7 @@
     </form>
   </div>
   </div>
+
 </div>
 
 

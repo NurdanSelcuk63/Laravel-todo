@@ -7,16 +7,11 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// 1. DÜZELTME: /categories yolunu Controller'daki index metoduna bağlayın.
-// index metodu veriyi (categories) çekip view'e gönderecektir.
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
-
-// 2. DÜZELTME: /categories/create yolunu Controller'daki create metoduna bağlayın.
 Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');
-
+Route::get('/categories/{category}/edit', [CategoryController::class, 'edit'])->name('categories.edit');
 Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');
-// NOT: Laravel'de genellikle Resource Controller kullanmak daha temizdir:
-// Route::resource('categories', CategoryController::class);
 
-
+Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
+Route::put('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
 Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
